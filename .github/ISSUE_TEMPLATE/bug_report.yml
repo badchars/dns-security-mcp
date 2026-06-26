@@ -1,0 +1,104 @@
+name: Bug Report
+description: Report a bug or unexpected behavior
+title: "[Bug] "
+labels: ["bug"]
+
+body:
+  - type: dropdown
+    id: usage-mode
+    attributes:
+      label: Usage Mode
+      description: How are you using dns-security-mcp?
+      options:
+        - MCP Server
+        - CLI
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tool-category
+    attributes:
+      label: Tool Category
+      description: Which category does the affected tool belong to?
+      options:
+        - DNS Reconnaissance (dns_*)
+        - DNSSEC Validation (dnssec_*)
+        - Email Security (email_*)
+        - Hijacking & Takeover (hijack_*)
+        - DNS Tunneling Detection (tunnel_*)
+        - Certificate Transparency (ct_*)
+        - Domain Intelligence (domain_*)
+        - Typosquatting & Brand Protection (typo_*)
+        - Blocklist & Reputation (bl_*)
+        - Infrastructure Security (infra_*)
+        - DNS Privacy (privacy_*)
+        - Passive DNS & Threat Intel (threat_*)
+        - Compliance & Reporting (report_*)
+    validations:
+      required: true
+
+  - type: input
+    id: tool-name
+    attributes:
+      label: Tool Name
+      description: Which tool is affected?
+      placeholder: "e.g., dns_lookup, dnssec_validate, email_check_spf"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce this issue?
+      placeholder: |
+        1. Run tool '...' with input '...'
+        2. Observe error
+    validations:
+      required: true
+
+  - type: textarea
+    id: error-output
+    attributes:
+      label: Error output / logs
+      description: Paste any error messages or logs here.
+      render: shell
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "What version of dns-security-mcp are you running? (`node dist/index.js --help`)"
+      placeholder: "e.g., 0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - macOS
+        - Linux
+        - Windows
+        - Other
+    validations:
+      required: true
